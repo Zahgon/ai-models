@@ -21,16 +21,10 @@ class MarsInput(RequestBasedInput):
         self.owner = owner
 
     def pl_load_source(self, **kwargs):
-        kwargs["levtype"] = "pl"
-        logging.debug("load source mars %s", kwargs)
-        return ekd.from_source("mars", kwargs)
+        pass
 
     def sfc_load_source(self, **kwargs):
-        kwargs["levtype"] = "sfc"
-        logging.debug("load source mars %s", kwargs)
-        return ekd.from_source("mars", kwargs)
+        pass
 
     def ml_load_source(self, **kwargs):
-        kwargs["levtype"] = "ml"
-        logging.debug("load source mars %s", kwargs)
-        return ekd.from_source("mars", kwargs)
+        pass

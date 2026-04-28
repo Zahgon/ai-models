@@ -18,12 +18,10 @@ class CdsInput(RequestBasedInput):
     WHERE = "CDS"
 
     def pl_load_source(self, **kwargs):
-        kwargs["product_type"] = "reanalysis"
-        return ekd.from_source("cds", "reanalysis-era5-pressure-levels", kwargs)
+        pass
 
     def sfc_load_source(self, **kwargs):
-        kwargs["product_type"] = "reanalysis"
-        return ekd.from_source("cds", "reanalysis-era5-single-levels", kwargs)
+        pass
 
     def ml_load_source(self, **kwargs):
         raise NotImplementedError("CDS does not support model levels")

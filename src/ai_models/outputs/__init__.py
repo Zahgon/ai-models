@@ -38,23 +38,11 @@ class GribOutputBase(Output):
 
     @cached_property
     def grib_keys(self):
-        edition = self.metadata.pop("edition", self.owner.grib_edition)
-
-        _grib_keys = dict(
-            edition=edition,
-            generatingProcessIdentifier=self.owner.version,
-        )
-        _grib_keys.update(self.metadata)
-
-        return _grib_keys
+        pass
 
     @cached_property
     def output(self):
-        return ekd.new_grib_output(
-            self.path,
-            split_output=True,
-            **self.grib_keys,
-        )
+        pass
 
     def write(self, data, *args, check=False, **kwargs):
 

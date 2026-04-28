@@ -50,7 +50,7 @@ class RemoteModel(Model):
                 self.write(None, template=field)
 
     def parse_model_args(self, args):
-        return None
+        pass
 
     def patch_retrieve_request(self, request):
         if not self.remote_has_patch:
@@ -60,58 +60,35 @@ class RemoteModel(Model):
         request.update(patched)
 
     def load_parameters(self):
-        params = self.api.metadata(
-            self.model,
-            self.model_version,
-            [
-                "expver",
-                "version",
-                "grid",
-                "area",
-                "param_level_ml",
-                "param_level_pl",
-                "param_sfc",
-                "lagged",
-                "grib_extra_metadata",
-                "retrieve",
-                "remote_has_patch",  # custom parameter, checks if remote model need patches
-            ],
-        )
-        self._param.update(params)
+        pass
 
     def get_parameter(self, name):
-        if (param := self._param.get(name)) is not None:
-            return param
-
-        _param = self.api.metadata(self.model, self.model_version, name)
-        self._param.update(_param)
-
-        return self._param.get(name)
+        pass
 
     @cached_property
     def param_level_ml(self):
-        return self.get_parameter("param_level_ml") or ([], [])
+        pass
 
     @cached_property
     def param_level_pl(self):
-        return self.get_parameter("param_level_pl") or ([], [])
+        pass
 
     @cached_property
     def param_sfc(self):
-        return self.get_parameter("param_sfc") or []
+        pass
 
     @cached_property
     def lagged(self):
-        return self.get_parameter("lagged") or False
+        pass
 
     @cached_property
     def version(self):
-        return self.get_parameter("version") or 1
+        pass
 
     @cached_property
     def grib_extra_metadata(self):
-        return self.get_parameter("grib_extra_metadata") or {}
+        pass
 
     @cached_property
     def retrieve(self):
-        return self.get_parameter("retrieve") or {}
+        pass

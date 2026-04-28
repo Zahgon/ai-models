@@ -21,19 +21,19 @@ class FileInput:
 
     @cached_property
     def fields_sfc(self):
-        return self.all_fields.sel(levtype="sfc")
+        pass
 
     @cached_property
     def fields_pl(self):
-        return self.all_fields.sel(levtype="pl")
+        pass
 
     @cached_property
     def fields_ml(self):
-        return self.all_fields.sel(levtype="ml")
+        pass
 
     @cached_property
     def all_fields(self):
-        return ekd.from_source("file", self.file)
+        pass
 
 
 def get_input(name, *args, **kwargs):

@@ -27,7 +27,7 @@ class UnpicklerWrapper(pickle.Unpickler):
         super().__init__(file, **kwargs)
 
     def persistent_load(self, pid: Any) -> Any:
-        return FakeStorage()
+        pass
 
 
 def tidy(x):

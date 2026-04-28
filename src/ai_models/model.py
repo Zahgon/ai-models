@@ -102,19 +102,19 @@ class Model:
 
     @cached_property
     def fields_pl(self):
-        return self.input.fields_pl
+        pass
 
     @cached_property
     def fields_ml(self):
-        return self.input.fields_ml
+        pass
 
     @cached_property
     def fields_sfc(self):
-        return self.input.fields_sfc
+        pass
 
     @cached_property
     def all_fields(self):
-        return self.input.all_fields
+        pass
 
     def write(self, *args, **kwargs):
         self.collect_archive_requests(
@@ -153,12 +153,7 @@ class Model:
                 if json_requests:
 
                     def json_default(obj):
-                        if isinstance(obj, set):
-                            if len(obj) > 1:
-                                return sorted(list(obj))
-                            else:
-                                return obj.pop()
-                        raise TypeError
+                        pass
 
                     print(
                         json.dumps(json_requests, separators=(",", ":"), default=json_default, sort_keys=True),
@@ -166,89 +161,30 @@ class Model:
                     )
 
     def download_assets(self, **kwargs):
-        for file in self.download_files:
-            asset = os.path.realpath(os.path.join(self.assets, file))
-            if not os.path.exists(asset):
-                os.makedirs(os.path.dirname(asset), exist_ok=True)
-                LOG.info("Downloading %s", asset)
-                download(self.download_url.format(file=file), asset + ".download")
-                os.rename(asset + ".download", asset)
+        pass
 
     @property
     def asset_files(self, **kwargs):
-        result = []
-        for file in self.download_files:
-            result.append(os.path.realpath(os.path.join(self.assets, file)))
-        return result
+        pass
 
     @cached_property
     def device(self):
-        import torch
-
-        device = "cpu"
-
-        if torch.backends.mps.is_available() and torch.backends.mps.is_built():
-            device = "mps"
-
-        if torch.cuda.is_available() and torch.backends.cuda.is_built():
-            device = "cuda"
-
-        LOG.info(
-            "Using device '%s'. The speed of inference depends greatly on the device.",
-            device.upper(),
-        )
-
-        if self.only_gpu:
-            if device == "cpu":
-                raise RuntimeError("GPU is not available")
-
-        return device
+        pass
 
     def torch_deterministic_mode(self):
-        import torch
-
-        LOG.info("Setting deterministic mode for PyTorch")
-        os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
-
-        torch.backends.cudnn.benchmark = False
-        torch.backends.cudnn.deterministic = True
-        torch.use_deterministic_algorithms(True)
+        pass
 
     @cached_property
     def providers(self):
-        import onnxruntime as ort
-
-        available_providers = ort.get_available_providers()
-        providers = []
-        for n in ["CUDAExecutionProvider", "CPUExecutionProvider"]:
-            if n in available_providers:
-                providers.append(n)
-
-        LOG.info(
-            "Using device '%s'. The speed of inference depends greatly on the device.",
-            ort.get_device(),
-        )
-
-        if self.only_gpu:
-            assert isinstance(ort.get_device(), str)
-            if ort.get_device() == "CPU":
-                raise RuntimeError("GPU is not available")
-
-            providers = ["CUDAExecutionProvider"]
-
-        LOG.info("ONNXRuntime providers: %s", providers)
-
-        return providers
+        pass
 
     def timer(self, title):
-        return Timer(title)
+        pass
 
     def stepper(self, step):
         # We assume that we call this method only once
         # just before the first iteration.
-        elapsed = time.time() - self.created
-        LOG.info("Model initialisation: %s", seconds(elapsed))
-        return Stepper(step, self.lead_time)
+        pass
 
     def _datetimes(self, dates):
         date = self.date
@@ -346,11 +282,7 @@ class Model:
 
     @property
     def _requests_extra(self):
-        if not self.requests_extra:
-            return {}
-        extra = [_.split("=") for _ in self.requests_extra.split(",")]
-        extra = {a: b for a, b in extra}
-        return extra
+        pass
 
     def print_requests(self):
         requests = self._requests()
@@ -443,32 +375,18 @@ class Model:
 
         def filter_constant(request):
             # We check for 'sfc' because param 'z' can be ambiguous
-            if request.get("levtype") == "sfc":
-                param = set(self.constant_fields) & set(request.get("param", []))
-                if param:
-                    request["param"] = list(param)
-                    return True
-
-            return False
+            pass
 
         def filter_prognostic(request):
             # TODO: We assume here that prognostic fields are
             # the ones that are not constant. This may not always be true
-            if request.get("levtype") == "sfc":
-                param = set(request.get("param", [])) - set(self.constant_fields)
-                if param:
-                    request["param"] = list(param)
-                    return True
-                return False
-
-            return True
+            pass
 
         def filter_last_date(request):
-            date, time = max(self.datetimes())
-            return request["date"] == date and request["time"] == time
+            pass
 
         def noop(request):
-            return request
+            pass
 
         filter_type = {
             "constants": filter_constant,
@@ -493,11 +411,10 @@ class Model:
         pass
 
     def peek_into_checkpoint(self, path):
-        return peek(path)
+        pass
 
     def parse_model_args(self, args):
-        if args:
-            raise NotImplementedError(f"This model does not accept arguments {args}")
+        pass
 
     def provenance(self):
         from .provenance import gather_provenance_info
@@ -505,26 +422,15 @@ class Model:
         return gather_provenance_info(self.asset_files)
 
     def forcing_and_constants(self, date, param):
-        source = self.all_fields[:1]
-
-        ds = ekd.from_source(
-            "forcings",
-            source,
-            date=date,
-            param=param,
-        )
-
-        assert len(ds) == len(param), (len(ds), len(param), date)
-
-        return ds.to_numpy(dtype=np.float32)
+        pass
 
     @cached_property
     def gridpoints(self):
-        return len(self.all_fields[0].grid_points()[0])
+        pass
 
     @cached_property
     def start_datetime(self):
-        return self.all_fields.order_by(valid_datetime="ascending")[-1].datetime()["valid_time"]
+        pass
 
     @property
     def constant_fields(self):
@@ -538,73 +444,7 @@ class Model:
         accumulations_shape=None,
         ignore=None,
     ):
-        LOG.info("Starting date is %s", self.start_datetime)
-        LOG.info("Writing input fields")
-        if ignore is None:
-            ignore = []
-
-        with self.timer("Writing step 0"):
-            for field in fields:
-                if field.metadata("shortName") in ignore:
-                    continue
-
-                if field.datetime()["valid_time"] == self.start_datetime:
-                    self.write(
-                        None,
-                        template=field,
-                        step=0,
-                    )
-
-            if accumulations is not None:
-                if accumulations_template is None:
-                    accumulations_template = fields.sel(param="msl")[0]
-
-                if accumulations_shape is None:
-                    accumulations_shape = accumulations_template.shape
-
-                if accumulations_template.metadata("edition") == 1:
-                    for param in accumulations:
-
-                        self.write(
-                            np.zeros(accumulations_shape, dtype=np.float32),
-                            stepType="accum",
-                            template=accumulations_template,
-                            param=param,
-                            startStep=0,
-                            endStep=0,
-                            date=int(self.start_datetime.strftime("%Y%m%d")),
-                            time=int(self.start_datetime.strftime("%H%M")),
-                            check=True,
-                        )
-                else:
-                    # # TODO: Remove this when accumulations are supported for GRIB edition 2
-
-                    template = """
-                    R1JJQv//AAIAAAAAAAAA3AAAABUBAGIAABsBAQfoCRYGAAAAAQAAABECAAEAAQAJBAIwMDAxAAAA
-                    SAMAAA/XoAAAAAAG////////////////////AAAFoAAAAtEAAAAA/////wVdSoAAAAAAMIVdSoAV
-                    cVlwAAPQkAAD0JAAAAAAOgQAAAAIAcEC//8AAAABAAAAAAH//////////////wfoCRYGAAABAAAA
-                    AAECAQAAAAD/AAAAAAAAABUFAA/XoAAAAAAAAIAKAAAAAAAAAAYG/wAAAAUHNzc3N0dSSUL//wAC
-                    AAAAAAAAANwAAAAVAQBiAAAbAQEH6AkWDAAAAAEAAAARAgABAAEACQQBMDAwMQAAAEgDAAAP16AA
-                    AAAABv///////////////////wAABaAAAALRAAAAAP////8FXUqAAAAAADCFXUqAFXFZcAAD0JAA
-                    A9CQAAAAADoEAAAACAHBAv//AAAAAQAAAAAB//////////////8H6AkWDAAAAQAAAAABAgEAAAAA
-                    /wAAAAAAAAAVBQAP16AAAAAAAACACgAAAAAAAAAGBv8AAAAFBzc3Nzc=
-                    """
-
-                    template = base64.b64decode(template)
-                    accumulations_template = ekd.from_source("memory", template)[0]
-
-                    for param in accumulations:
-                        self.write(
-                            np.zeros(accumulations_shape, dtype=np.float32),
-                            stepType="accum",
-                            template=accumulations_template,
-                            param=param,
-                            startStep=0,
-                            endStep=0,
-                            date=int(self.start_datetime.strftime("%Y%m%d")),
-                            time=int(self.start_datetime.strftime("%H%M")),
-                            check=True,
-                        )
+        pass
 
 
 def load_model(name, **kwargs):
